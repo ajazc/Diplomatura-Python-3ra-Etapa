@@ -1,0 +1,5 @@
+2025-10-21 13:01:51 Se inicio la pantalla de la app: 
+2025-10-21 13:09:07 Se inicio la pantalla de la app: 
+2025-10-21 13:11:39 Se inicio la pantalla de la app: 
+2025-10-21 13:11:56.408490 - Editado ID: <built-in function id>, Descripcion: Probando logs y decoradores , Fecha: 09/10/2025, Monto: 123567
+2025-10-21 13:12:04.668245 - Editado ID: 8, Descripcion: Probando observador, Fecha: 21/10/2025, Monto: 111
