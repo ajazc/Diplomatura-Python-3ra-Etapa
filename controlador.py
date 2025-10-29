@@ -31,6 +31,6 @@ class Controlador:
     def validar_busqueda(palabra):
         # Validar que la palabra de busqueda no tenga caracteres especiales
         if not palabra or re.search(r'[^a-zA-Z0-9\s]', palabra):
-            return False
-        return True
+            return True
+        return False
     

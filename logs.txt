@@ -3,3 +3,102 @@
 2025-10-21 13:11:39 Se inicio la pantalla de la app: 
 2025-10-21 13:11:56.408490 - Editado ID: <built-in function id>, Descripcion: Probando logs y decoradores , Fecha: 09/10/2025, Monto: 123567
 2025-10-21 13:12:04.668245 - Editado ID: 8, Descripcion: Probando observador, Fecha: 21/10/2025, Monto: 111
+2025-10-28 08:58:15 Se inicio la pantalla de la app: 
+2025-10-28 08:58:26.935363 - Se Edito un Gasto con el ID Nro: 9, Descripcion: Probando logs y decoradores , Fecha: 09/10/2025, Monto: 7777
+2025-10-28 08:58:38.371991 - Se Elimino un Gasto con el ID Nro: 3
+2025-10-28 09:03:32 Se inicio la pantalla de la app: 
+2025-10-28 09:04:53 Se inicio la pantalla de la app: 
+2025-10-28 09:06:53 Se inicio la pantalla de la app: 
+2025-10-28 09:08:27 Se inicio la pantalla de la app: 
+2025-10-28 10:16:24 Se inicio la pantalla de la app: 
+2025-10-28 10:17:06 Se inicio la pantalla de la app: 
+2025-10-28 10:17:29 Se inicio la pantalla de la app: 
+2025-10-28 10:19:00 Se inicio la pantalla de la app: 
+2025-10-28 10:21:20 Se inicio la pantalla de la app: 
+2025-10-28 10:23:50 Se inicio la pantalla de la app: 
+2025-10-28 10:25:05 Se inicio la pantalla de la app: 
+2025-10-28 11:03:56 Se inicio la pantalla de la app: 
+2025-10-28 11:08:34 Se inicio la pantalla de la app: 
+2025-10-28 11:10:49 Se inicio la pantalla de la app: 
+2025-10-28 11:11:18 Se inicio la pantalla de la app: 
+2025-10-28 11:13:07 Se inicio la pantalla de la app: 
+2025-10-28 11:13:45 Se inicio la pantalla de la app: 
+2025-10-28 11:14:27 Se inicio la pantalla de la app: 
+2025-10-28 11:16:24 Se inicio la pantalla de la app: 
+2025-10-28 11:18:10 Se inicio la pantalla de la app: 
+2025-10-28 11:19:43 Se inicio la pantalla de la app: 
+2025-10-28 11:23:17 Se inicio la pantalla de la app: 
+2025-10-28 12:03:20 Se inicio la pantalla de la app: 
+2025-10-28 12:04:47 Se inicio la pantalla de la app: 
+2025-10-28 12:07:05 Se inicio la pantalla de la app: 
+2025-10-28 12:15:46 Se inicio la pantalla de la app: 
+2025-10-28 12:42:24 Se inicio la pantalla de la app: 
+2025-10-28 12:45:17 Se inicio la pantalla de la app: 
+2025-10-28 12:46:13 Se inicio la pantalla de la app: 
+2025-10-28 12:51:32 Se inicio la pantalla de la app: 
+2025-10-28 12:52:00 Se inicio la pantalla de la app: 
+2025-10-28 12:56:27 Se inicio la pantalla de la app: 
+2025-10-28 13:10:31 Se inicio la pantalla de la app: 
+2025-10-28 13:12:01 Se inicio la pantalla de la app: 
+2025-10-28 13:15:20 Se inicio la pantalla de la app: 
+2025-10-28 13:18:07 Se inicio la pantalla de la app: 
+2025-10-28 13:19:06 Se inicio la pantalla de la app: 
+2025-10-28 13:19:06 Se inicio la pantalla de la app: 
+2025-10-28 13:20:48 Estado inicial - Iniciando Pantalla
+2025-10-28 13:21:00 Servidor detenido
+2025-10-28 13:21:00 Servidor iniciado
+2025-10-28 13:21:16 Servidor detenido
+2025-10-28 13:21:16 Servidor iniciado
+2025-10-28 13:22:09 Estado inicial - Iniciando Pantalla
+2025-10-28 13:22:11 Servidor iniciado
+2025-10-28 13:22:13 Servidor detenido
+2025-10-28 13:23:57 Estado inicial - Iniciando Pantalla
+2025-10-28 13:24:01 Servidor iniciado en {self.ruta_server}
+2025-10-28 13:24:08 Servidor detenido en {self.ruta_server}
+2025-10-28 13:27:33 Estado inicial - Iniciando Pantalla
+2025-10-28 13:27:35 Servidor iniciado en C:\Users\aazcarate\Documents\python dev\Diplomatura\3ra Entrega\Servidor\server.py
+2025-10-28 13:27:40 Servidor detenido en C:\Users\aazcarate\Documents\python dev\Diplomatura\3ra Entrega\Servidor\server.py
+2025-10-28 13:28:06 Estado inicial - Iniciando Pantalla
+2025-10-28 13:28:13 Servidor iniciado en C:\Users\aazcarate\Documents\python dev\Diplomatura\3ra Entrega\Servidor\server.py
+2025-10-28 13:29:44 Estado inicial - Iniciando Pantalla
+2025-10-28 13:29:50 Servidor iniciado en C:\Users\aazcarate\Documents\python dev\Diplomatura\3ra Entrega\Servidor\server.py
+2025-10-28 13:30:31 Estado inicial - Iniciando Pantalla
+2025-10-28 13:30:33 Servidor iniciado en C:\Users\aazcarate\Documents\python dev\Diplomatura\3ra Entrega\Servidor\server.py
+2025-10-28 13:30:38 Servidor detenido en C:\Users\aazcarate\Documents\python dev\Diplomatura\3ra Entrega\Servidor\server.py
+2025-10-28 13:52:02 Estado inicial - Iniciando Pantalla
+2025-10-28 13:52:37.594996 - Se Agrego un Nuevo Gasto, Descripcion: Otro producto, Fecha: 09/10/2025, Monto: 1234321
+2025-10-28 13:52:46.281389 - Se Elimino un Gasto con el ID Nro: 10
+2025-10-28 13:53:15 Estado inicial - Iniciando Pantalla
+2025-10-28 13:53:44 Estado inicial - Iniciando Pantalla
+2025-10-28 13:53:51.684746 - Se Edito un Gasto con el ID Nro: 9, Descripcion: Probando logs y decoradores , Fecha: 09/10/2025, Monto: 7712
+2025-10-29 08:24:17 Estado inicial - Iniciando Pantalla
+2025-10-29 08:24:23 Servidor iniciado en C:\Users\aazcarate\Documents\python dev\Diplomatura\3ra Entrega\Servidor\server.py
+2025-10-29 08:29:47 Estado inicial - Iniciando Pantalla
+2025-10-29 08:30:01 Servidor iniciado en C:\Users\aazcarate\Documents\python dev\Diplomatura\3ra Entrega\Servidor\server.py
+2025-10-29 08:38:50 Estado inicial - Iniciando Pantalla
+2025-10-29 08:38:53 Servidor iniciado en C:\Users\aazcarate\Documents\python dev\Diplomatura\3ra Entrega\Servidor\server.py
+2025-10-29 08:43:53 Estado inicial - Iniciando Pantalla
+2025-10-29 08:43:55 Servidor iniciado en C:\Users\aazcarate\Documents\python dev\Diplomatura\3ra Entrega\Servidor\server.py
+2025-10-29 08:44:14.839486 - Se Agrego un Nuevo Gasto, Descripcion: Probando mensaje al servidor, Fecha: 29/10/2025, Monto: 7845
+2025-10-29 08:49:00 Estado inicial - Iniciando Pantalla
+2025-10-29 08:49:44 Servidor iniciado en C:\Users\aazcarate\Documents\python dev\Diplomatura\3ra Entrega\Servidor\server.py
+2025-10-29 08:51:22 Estado inicial - Iniciando Pantalla
+2025-10-29 08:52:04 Servidor iniciado en C:\Users\aazcarate\Documents\python dev\Diplomatura\3ra Entrega\Servidor\server.py
+2025-10-29 08:54:34 Estado inicial - Iniciando Pantalla
+2025-10-29 08:55:06 Servidor iniciado en C:\Users\aazcarate\Documents\python dev\Diplomatura\3ra Entrega\Servidor\server.py
+2025-10-29 08:55:52 Estado inicial - Iniciando Pantalla
+2025-10-29 08:55:55 Servidor iniciado en C:\Users\aazcarate\Documents\python dev\Diplomatura\3ra Entrega\Servidor\server.py
+2025-10-29 08:59:47 Estado inicial - Iniciando Pantalla
+2025-10-29 08:59:49 Servidor iniciado en C:\Users\aazcarate\Documents\python dev\Diplomatura\3ra Entrega\Servidor\server.py
+2025-10-29 09:01:42 Estado inicial - Iniciando Pantalla
+2025-10-29 09:01:44 Servidor iniciado en C:\Users\aazcarate\Documents\python dev\Diplomatura\3ra Entrega\Servidor\server.py
+2025-10-29 09:03:42 Estado inicial - Iniciando Pantalla
+2025-10-29 09:03:45 Servidor iniciado en C:\Users\aazcarate\Documents\python dev\Diplomatura\3ra Entrega\Servidor\server.py
+Probando
+Valor recibido (string): Mensaje desde Cliente en Decorador - Nuevo Elemento Guardado Guardado en log 29/10/2025 123321
+2025-10-29 09:07:15 Estado inicial - Iniciando Pantalla
+2025-10-29 09:07:17 Servidor iniciado en C:\Users\aazcarate\Documents\python dev\Diplomatura\3ra Entrega\Servidor\server.py
+Probando
+Valor recibido (string): Mensaje desde Cliente en Decorador - Elemento Editado Correctamente Prueba mensaje log editar 29/10/2025 123321
+Probando
+Valor recibido (string): Mensaje desde Cliente en Decorador - Elemento eliminado Correctamente

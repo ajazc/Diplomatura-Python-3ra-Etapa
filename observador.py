@@ -28,7 +28,7 @@ class ConcreteObserverA(Observador):
         try:
              with open('logs.txt','a') as file:
                 DiaHora = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-                file.write(DiaHora + ' Se inicio la pantalla de la app: \n')
+                file.write(DiaHora + ' ' + args[0] + '\n')
         except Exception as e:
             print("Error al escribir en el archivo de log:", e)
         

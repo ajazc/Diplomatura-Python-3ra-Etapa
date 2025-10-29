@@ -3,6 +3,14 @@ import datetime
 from modelo import BaseDatos
 from controlador import Controlador
 from observador import Sujeto
+
+### para el server
+from pathlib import Path
+import subprocess
+import threading
+import os
+import sys
+theproc=None
 class Pantalla(Sujeto):
     def __init__(self):
         self.page = None
@@ -18,7 +26,9 @@ class Pantalla(Sujeto):
         self.t = None
         self.id_gasto = None
         self.fecha = None
-        
+        self.bt_servidor = None
+        self.bt_servidor_apagar = None
+        self.ruta_server = ''
        
     def main(self, page: ft.Page):
         
@@ -29,6 +39,7 @@ class Pantalla(Sujeto):
         self.db = BaseDatos("gastos") # Creo la conexion a la base de datos y la tabla
         self.tabla_resultados = ft.Column()
         page.title = "Aplicacion - Control Gastos - POO"
+        
         ## MENSAJE NOTIFICACION DE ACCION 
         self.t = ft.Text(color=ft.Colors.PINK_600, size=18, weight=ft.FontWeight.BOLD, bgcolor=ft.Colors.YELLOW_100, text_align=ft.TextAlign.CENTER)  
         self.id_gasto = ft.Text()
@@ -40,16 +51,26 @@ class Pantalla(Sujeto):
                             on_dismiss=self.handle_dismissal,
                         )
         ))
+        
         self.descripcion = ft.TextField(label="Descripción del gasto") # descripcion
         self.fecha_input = ft.TextField(label="Fecha del Gasto") # fecha del gasto
         self.monto = ft.TextField(label="Importe")
         self.bt_agregar_gasto = ft.ElevatedButton(text="Agregar Gasto", on_click=self.guardar_gasto)
         self.busqueda = ft.TextField(label="Buscar Gasto", hint_text="Ingrese la descripcion del gasto") # descripcion
-        self.bt_buscar_gasto = ft.ElevatedButton(text="Buscar Gasto", on_click=self.buscar_gasto)    
+        self.bt_buscar_gasto = ft.ElevatedButton(text="Buscar Gasto", on_click=self.buscar_gasto)
         self.bt_editar_gasto = ft.ElevatedButton(text="Editar Gasto", on_click=self.editar_gasto)
+        self.bt_servidor = ft.ElevatedButton(text="Encender Servidor", on_click=self.try_connection)
+        self.bt_servidor_apagar = ft.ElevatedButton(text="Apagar Servidor", on_click=self.stop_server)
         self.tabla_resultados = ft.Column([ ft.Container(content=self.construir_tabla()) ])
         contenedor = self.construir_pantalla()
         self.page.add(contenedor)
+        
+        
+        #CONFIGURAR SERVIDOR PARA LANZARLO
+        #PASO 1 - AGREGO RUTA A SERVIDOR
+        self.raiz = Path(__file__).resolve().parent
+        self.ruta_server = os.path.join(self.raiz,  'Servidor', 'server.py')
+        
     ####################################################
     def actualizar_tabla(self):
         self.tabla_resultados.controls.clear()
@@ -73,6 +94,7 @@ class Pantalla(Sujeto):
             ft.DataCell(ft.Text(gastos[3])),
             ft.DataCell(ft.ElevatedButton(text="Editar", bgcolor=ft.Colors.YELLOW_400)),
             ft.DataCell(ft.ElevatedButton(text="Eliminar",  data=gastos[0], bgcolor=ft.Colors.RED_400, on_click=self.eliminar_gasto))])
+            
             filas.append(fila)
         self.tabla_resultados.controls.clear()
         self.tabla_resultados.controls.append(ft.DataTable(bgcolor=ft.Colors.GREEN_700, columns=columnas, rows=filas))
@@ -178,6 +200,9 @@ class Pantalla(Sujeto):
     def construir_pantalla(self):
         contenedor = ft.Container(
                     content=ft.Column([
+                            self.t,
+                            self.bt_servidor,
+                            self.bt_servidor_apagar,
                             self.descripcion,
                             self.fecha,
                             self.fecha_input,
@@ -187,15 +212,50 @@ class Pantalla(Sujeto):
                             self.busqueda,
                             self.bt_buscar_gasto,
                             self.tabla_resultados,
-                            self.t
+                            
                             ]),              
                     padding=20,
                     margin=10,
                     alignment=ft.alignment.center
             )
         return contenedor
-        
+    
+    def try_connection(self, e =None): 
+        global theproc
+        if theproc is not None:
+            try:
+                theproc.kill()
+            except Exception as e:
+                print(f"Error al detener el servidor: {e}")
+        threading.Thread(target=self.lanzar_servidor, args=(True,), daemon=True).start()
+        self.notificar("Servidor iniciado en " + self.ruta_server)
+        self.t.value = f"Servidor iniciado "
+        self.actualizar_tabla()
+    def lanzar_servidor(self, var):
+
+        the_path =  self.ruta_server
+        if var==True:
+            global theproc
+            theproc = subprocess.Popen([sys.executable, the_path])
             
-        
+            theproc.communicate()
+            
+        else:
+            print("Error: No se pudo iniciar el servidor.")
+        self.actualizar_tabla()
+    # =================== INNIT AND STOP SERVER ====================== 
+    def stop_server(self, e=None):
+
+        global theproc
+        if theproc is not None:
+            try:
+                theproc.kill()
+                self.notificar("Servidor detenido en " + self.ruta_server)
+                self.t.value = f"Servidor detenido"
+            except Exception as e:
+                print(f"Error al detener el servidor: {e}")
+                
+            theproc = None
+
 #pantalla = Pantalla()
 #ft.app(target=pantalla.main)

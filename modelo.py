@@ -1,6 +1,10 @@
 import sqlite3
 from sqlite3 import Error
 import datetime
+import sys 
+import binascii
+import socket
+
 class BaseDatos:
     def __init__(self, nombre_tabla):
         #Constructor para cuando inicialice la clase se conecte y cree la tabla si no existe
@@ -35,8 +39,13 @@ class BaseDatos:
     def decorador_insertar(funcion):
         def funcion_interna(self, descripcion, fecha, monto):
             funcion(self, descripcion, fecha, monto)
-            with open('logs.txt','a') as file:
-                file.write(f"{datetime.datetime.now()} - Se Agrego un Nuevo Gasto, Descripcion: {descripcion}, Fecha: {fecha}, Monto: {monto}\n")
+            HOST, PORT = "localhost", 9999
+            data = " ".join(sys.argv[1:])
+            sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+            mensaje = "Mensaje desde Cliente en Decorador - Nuevo Elemento Guardado "+ descripcion+ " " + fecha + " " + str(monto)
+            sock.sendto(mensaje.encode("UTF-8"), (HOST, PORT))
+            
+            
         return funcion_interna
 
     @decorador_insertar      
@@ -56,8 +65,11 @@ class BaseDatos:
     def decorador_editar(funcion):
         def funcion_interna(self, id, descripcion, fecha, monto):
             funcion(self, id, descripcion, fecha, monto)
-            with open('logs.txt','a') as file:
-                file.write(f"{datetime.datetime.now()} - Se Edito un Gasto con el ID Nro: {id}, Descripcion: {descripcion}, Fecha: {fecha}, Monto: {monto}\n")
+            HOST, PORT = "localhost", 9999
+            data = " ".join(sys.argv[1:])
+            sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+            mensaje = "Mensaje desde Cliente en Decorador - Elemento Editado Correctamente "+ descripcion+ " " + fecha + " " + str(monto)
+            sock.sendto(mensaje.encode("UTF-8"), (HOST, PORT))
             
         return funcion_interna
 
@@ -76,8 +88,11 @@ class BaseDatos:
     def decorador_eliminar(funcion):
         def funcion_interna(self, id):
             funcion(self, id)
-            with open('logs.txt','a') as file:
-                file.write(f"{datetime.datetime.now()} - Se Elimino un Gasto con el ID Nro: {id}\n")
+            HOST, PORT = "localhost", 9999
+            data = " ".join(sys.argv[1:])
+            sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+            mensaje = "Mensaje desde Cliente en Decorador - Elemento eliminado Correctamente "
+            sock.sendto(mensaje.encode("UTF-8"), (HOST, PORT))
         return funcion_interna
     
     @decorador_eliminar
@@ -95,6 +110,7 @@ class BaseDatos:
             #Buscar un gasto por descripcion
             con = self.conexion()
             cursor = con.cursor()
+            print(palabra)
             if palabra == "":
                 sql = "SELECT * FROM gastos"    
             else:
